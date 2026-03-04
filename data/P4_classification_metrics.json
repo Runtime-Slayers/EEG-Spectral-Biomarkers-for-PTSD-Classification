@@ -1,0 +1,7 @@
+{
+  "accuracy": 0.837,
+  "auc_roc": 0.889,
+  "sensitivity": 0.825,
+  "specificity": 0.85,
+  "n_subjects": 80
+}
