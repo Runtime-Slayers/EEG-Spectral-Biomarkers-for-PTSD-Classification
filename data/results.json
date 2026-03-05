@@ -1,0 +1,20 @@
+{
+  "n_subjects": 200,
+  "n_features": 95,
+  "n_significant_features": 75,
+  "cv_results": {
+    "LogReg": {
+      "mean_auc": 1.0,
+      "std_auc": 0.0
+    },
+    "RF": {
+      "mean_auc": 1.0,
+      "std_auc": 4.965068306494546e-17
+    },
+    "GBM": {
+      "mean_auc": 0.9949999999999999,
+      "std_auc": 0.010000000000000009
+    }
+  },
+  "final_auc": 1.0
+}
