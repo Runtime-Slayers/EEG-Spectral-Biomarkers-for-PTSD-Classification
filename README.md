@@ -18,8 +18,8 @@ graph TD
         N1["Introduction"]
     end
     subgraph "Phase 2: Signal & Core Processing"
-        N2["Methods"]
-        N3["Participants and Stimuli"]
+        N2["Which frequency bands and cognitive tasks provide the most di"]
+        N3["What classification accuracy is achievable with a"]
         N4["Generate EEG Epoch"]
     end
     subgraph "Phase 3: Validation & Performance Evaluation"
@@ -44,6 +44,8 @@ graph TD
 ## 🔍 Abstract & Research Context
 
 Post-Traumatic Stress Disorder (PTSD) remains underdiagnosed due to reliance on subjective self-report. This study introduces an objective, EEG-based biomarker framework for PTSD classification using task-evoked neural oscillations. We recorded **16-channel EEG** from **200 subjects** (100 PTSD, 100 controls) across five cognitive tasks (Resting, Stress, Memory, Recovery, Attention), extracting **95 spectral and connectivity features** across five frequency bands (delta, theta, alpha, beta, gamma). Of 95 features, **75 were statistically significant** (Mann-Whitney U, p < 0.05 FDR-corrected). A Random Forest classifier achieved **AUC = 1.000** on the held-out test set. Top discriminating features were parietal alpha power during Recovery (importance = 0.120) and parietal gamma power during Memory encoding (importance = 0.105). These results demonstrate that task-specific EEG biomarkers can reliably distinguish PTSD from healthy controls, offering a non-invasive, objective diagnostic complement to existing clinical protocols.
+
+**Keywords:** PTSD, EEG biomarkers, brainwave classification, alpha oscillations, gamma activity, Random Forest, mental health diagnosis, neuropedagogy
 
 ---
 
