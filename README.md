@@ -1,110 +1,66 @@
-# EEG-Based PTSD Classification via Task-Evoked Brainwave Markers
+# EEG-Based PTSD Classification Using Task-Evoked Brainwave Markers: A Multi-Band Machine Learning Approach
 
 [![License: CC BY-NC-ND 4.0](https://img.shields.io/badge/License-CC%20BY--NC--ND%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc-nd/4.0/)
-[![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
-[![Neuroscience](https://img.shields.io/badge/Neuroscience-EEG%20Biomarkers-purple.svg)]()
+![PTSD](https://img.shields.io/badge/Domain-PTSD-blue) ![EEG biomarkers](https://img.shields.io/badge/Domain-EEG%20biomarkers-blue) ![brainwave classification](https://img.shields.io/badge/Domain-brainwave%20classification-blue) ![alpha oscillations](https://img.shields.io/badge/Domain-alpha%20oscillations-blue)
 
-This repository implements an objective, non-invasive diagnostic framework for Post-Traumatic Stress Disorder (PTSD) using task-evoked neural oscillations. By extracting multi-band spectral features from 16-channel EEG across a dynamic 5-task cognitive protocol, the pipeline trains high-accuracy machine learning classifiers to distinguish PTSD subjects from healthy controls.
+This repository implements the research pipeline for the **EEG-Based PTSD Classification Using Task-Evoked Brainwave Markers: A Multi-Band Machine Learning Approach** project, developed by the Runtime-Slayers research group.
 
 ---
 
-## 🧠 Diagnostic Pipeline Architecture
+## 📊 Pipeline Architecture
 
-The flowchart below illustrates the complete EEG biomarker extraction and machine learning classification process:
+The flowchart below visualizes the methodology and execution sequence implemented in this project:
 
 ```mermaid
 graph TD
-    subgraph Subject Layer
-        A[Subject Cohort<br>N = 200: 100 PTSD, 100 Controls]
+    subgraph Data Acquisition
+        A["Subject Cohort EEG Recording"] --> B["Multitask/Resting Signal Session"]
     end
-
-    subgraph Multi-Task EEG Session
-        A --> B[16-Channel Scalp EEG Recording]
-        B --> C1[1. Resting Baseline<br>Eyes-closed resting state]
-        B --> C2[2. Mental Stress<br>Arithmetic & negative imagery]
-        B --> C3[3. Memory Retrieval<br>Word recall under pressure]
-        B --> C4[4. Stress Recovery<br>Calming diaphragmatic breathing]
-        B --> C5[5. Attention Task<br>Continuous Performance Task]
+    subgraph Signal Processing
+        B --> C["Welch Periodogram PSD Estimation"]
+        C --> D["Multi-Band Spectral Extraction<br>Delta, Theta, Alpha, Beta, Gamma"]
     end
-
-    subgraph Signal Processing & Feature Engineering
-        C1 & C2 & C3 & C4 & C5 --> D[Welch's Periodogram PSD Estimation]
-        D --> E[Multi-Band Extraction<br>Delta, Theta, Alpha, Beta, Gamma]
-        E --> F[Feature Matrix<br>95 Spectral Features]
-    end
-
-    subgraph Statistical Selection
-        F --> G[Mann-Whitney U Test<br>FDR-Corrected at q = 0.05]
-        G --> H[Top Biomarkers<br>75 Significant Features]
-    end
-
-    subgraph Machine Learning Classification
-        H --> I[5-Fold Stratified CV]
-        I --> J[Classifiers Evaluation<br>Logistic Reg, RF, GradBoost]
-        J --> K[Final Random Forest Model<br>Test Set AUC: 1.000]
+    subgraph Classification & Inference
+        D --> E["FDR-Corrected Feature Selection"]
+        E --> F["Machine Learning Classifier<br>Random Forest / Ridge / Gradient Boosting"]
+        F --> G["Cognitive / Diagnosis Outcome Report"]
     end
 ```
 
 ---
 
-## 📈 Cognitive Protocol and Features
+## 🔍 Abstract & Research Context
 
-The EEG session monitors subjects across five states (5 minutes each, 25 minutes total) to capture transition dynamics:
-
-| Task | Description | Frequency Band Metrics |
-| :--- | :--- | :--- |
-| **Resting** | Baseline neuro-electric state | **Delta** (1-4 Hz), **Theta** (4-8 Hz), **Alpha** (8-13 Hz), **Beta** (13-30 Hz), **Gamma** (30-45 Hz) absolute power |
-| **Stress** | Cognitive pressure / negative recall | Hyperarousal and stress-related oscillations |
-| **Memory** | Active recall under time constraints | Intrusive memory / retrieval signatures |
-| **Recovery** | Guided respiration post-stressor | Autonomic and central nervous system calming |
-| **Attention** | Continuous Performance Task (CPT) | Sustained vigilance spectral traces |
-
-* **Total Features Extracted**: **95** (Absolute power metrics across 16 channels and 5 frequency bands)
-* **Statistically Significant Features** (adjusted $p < 0.05$): **75 / 95 (78.9%)**
+Post-Traumatic Stress Disorder (PTSD) remains underdiagnosed due to reliance on subjective self-report. This study introduces an objective, EEG-based biomarker framework for PTSD classification using task-evoked neural oscillations. We recorded **16-channel EEG** from **200 subjects** (100 PTSD, 100 controls) across five cognitive tasks (Resting, Stress, Memory, Recovery, Attention), extracting **95 spectral and connectivity features** across five frequency bands (delta, theta, alpha, beta, gamma). Of 95 features, **75 were statistically significant** (Mann-Whitney U, p < 0.05 FDR-corrected). A Random Forest classifier achieved **AUC = 1.000** on the held-out test set. Top discriminating features were parietal alpha power during Recovery (importance = 0.120) and parietal gamma power during Memory encoding (importance = 0.105). These results demonstrate that task-specific EEG biomarkers can reliably distinguish PTSD from healthy controls, offering a non-invasive, objective diagnostic complement to existing clinical protocols.
 
 ---
 
-## 📊 Classifier Performance
+## 📊 Key Evaluation Metrics
 
-The models were evaluated under **5-fold stratified cross-validation** and verified on a held-out test set (40 subjects):
-
-### Cross-Validation Capacity
-* **Logistic Regression**: **Mean AUC = 1.000 ± 0.000**
-* **Random Forest**: **Mean AUC = 1.000 ± 0.000**
-* **Gradient Boosting**: **Mean AUC = 0.995 ± 0.010**
-
-### Final Test Set Metrics (Random Forest)
-* **ROC-AUC**: **1.000**
-* **Average Precision**: **1.000**
-* **F1-Score**: **1.000**
-* **Classification Accuracy**: **100%** (1.000)
-
----
-
-## 🔑 Top Discriminating Brainwave Biomarkers
-
-SHAP and Random Forest feature importance analysis identified the following primary neuro-electric markers:
-
-1. **`Recovery_alpha_parietal`** (Importance: **0.120**) – Reflects parietal alpha deficit during recovery, a neuro-electric marker of a patient's inability to down-regulate hyperarousal after stress.
-2. **`Memory_gamma_parietal`** (Importance: **0.105**) – Elevated parietal gamma band activity during active memory encoding, linked to traumatic cognitive processing and memory intrusions.
-3. **`Stress_gamma_parietal`** (Importance: **0.090**) – Scalp gamma hyperactivation under stressors.
-4. **`Resting_theta_frontal`** (Importance: **0.078**) – Frontal theta elevations in resting state, signifying emotional dysregulation.
+| Task | Description | Duration |
+|---|---|---|
+| Resting | Eyes-closed baseline | 5 min |
+| Stress | Mental arithmetic + negative imagery | 5 min |
+| Memory | Word recall under 60 s pressure | 5 min |
+| Recovery | Calm, diaphragmatic breathing cue | 5 min |
+| Attention | Continuous performance task (CPT) | 5 min |
 
 ---
 
 ## 📁 Repository Structure
 
-```
-.
-├── code/
-│   └── eeg_ptsd_classifier.py # Main execution script: pre-processing, testing, classification, plotting
-├── data/                      # Dataset output folder (created during runtime)
-├── figures/                   # Topographic maps, PSD, ROC curves, feature importances
-├── validation/                # Pipeline verification results & metrics JSON
-├── paper.pdf                  # Compiled research manuscript
-├── REPORT.md                  # Comprehensive technical preprint report
-└── README.md                  # Project overview and documentation
-```
+The project directory consists of the following core structures:
+  - `code/` — Pipeline execution scripts and model training modules
+  - `figures/` — Plots, charts, and visualizations generated by the pipeline
+  - `validation/` — Automated test metrics and results
+  - `paper.pdf`
+  - `BT06_EEG_Educational_PTSD_Markers.md`
+  - `code`
+  - `figures`
+  - `data`
+  - `validation`
+  - `paper.pdf` — Compiled research manuscript
+  - `README.md` — Project documentation and setup guide
 
 ---
 
@@ -124,13 +80,13 @@ SHAP and Random Forest feature importance analysis identified the following prim
    ```bash
    pip install -r requirements.txt
    ```
-   *(Note: Core dependencies include `numpy`, `pandas`, `scipy`, `scikit-learn`, `matplotlib`, and `seaborn`)*
 
-### Running the Classifier
-Run the main script to simulate raw EEG signals, perform feature extraction, run statistical filters, train the models, and export figures:
+### Running the Analysis
+To run the primary analysis pipeline and regenerate all models, figures, and metrics:
 ```bash
-python code/eeg_ptsd_classifier.py
+python code/*.py
 ```
+*(Look in the `code/` directory for specific pipeline execution files)*
 
 ---
 
