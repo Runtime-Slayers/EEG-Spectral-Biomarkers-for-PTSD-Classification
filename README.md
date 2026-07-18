@@ -9,22 +9,41 @@ This repository implements the research pipeline for the **EEG-Based PTSD Classi
 
 ## 📊 Pipeline Architecture
 
-The flowchart below visualizes the methodology and execution sequence implemented in this project:
+The flowchart below visualizes the code structure and processing sequence implemented in this project:
 
 ```mermaid
 graph TD
-    subgraph Data Acquisition
-        A["Subject Cohort EEG Recording"] --> B["Multitask/Resting Signal Session"]
+    subgraph "Phase 1: Environment & System Setup"
+        N0["Generate EEG Epoch"]
+        N1["Simulate Subject"]
+        N2["Bandpower"]
+        N3["Theta Alpha Ratio"]
     end
-    subgraph Signal Processing
-        B --> C["Welch Periodogram PSD Estimation"]
-        C --> D["Multi-Band Spectral Extraction<br>Delta, Theta, Alpha, Beta, Gamma"]
+    subgraph "Phase 2: Signal / Data Processing"
+        N4["Perm Entropy"]
+        N5["Sample Entropy"]
+        N6["Lziv Complexity"]
+        N7["Wavelet Energy"]
     end
-    subgraph Classification & Inference
-        D --> E["FDR-Corrected Feature Selection"]
-        E --> F["Machine Learning Classifier<br>Random Forest / Ridge / Gradient Boosting"]
-        F --> G["Cognitive / Diagnosis Outcome Report"]
+    subgraph "Phase 3: Optimization & Evaluation"
+        N8["Theta Gamma Pac"]
+        N9["Extract Features"]
+        N10["Classify"]
+        N11["Plot All"]
+        N12["Run"]
     end
+    N0 --> N1
+    N1 --> N2
+    N2 --> N3
+    N3 --> N4
+    N4 --> N5
+    N5 --> N6
+    N6 --> N7
+    N7 --> N8
+    N8 --> N9
+    N9 --> N10
+    N10 --> N11
+    N11 --> N12
 ```
 
 ---
