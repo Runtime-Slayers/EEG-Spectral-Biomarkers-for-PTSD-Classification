@@ -1,0 +1,40 @@
+{
+  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+  "@type": "SoftwareSourceCode",
+  "name": "EEG-Based PTSD Classification Using Task-Evoked Brainwave Markers: A Multi-Band Machine Learning Approach",
+  "description": "EEG Spectral Biomarkers for PTSD Classification: Band Power, Coherence, and Asymmetry Analysis Across Resting-State and Cognitive Task Conditions",
+  "codeRepository": "https://github.com/Runtime-Slayers/EEG-Spectral-Biomarkers-for-PTSD-Classification",
+  "issueTracker": "https://github.com/Runtime-Slayers/EEG-Spectral-Biomarkers-for-PTSD-Classification/issues",
+  "version": "1.0.0",
+  "dateModified": "2026-12-22",
+  "dateCreated": "2026-12-22",
+  "author": [
+    {
+      "@type": "Person",
+      "@id": "https://orcid.org/0009-0006-4010-050X",
+      "givenName": "Saran",
+      "familyName": "Boddu",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Amrita School of Artificial Intelligence, Amrita Vishwa Vidyapeetham, Coimbatore"
+      }
+    },
+    {
+      "@type": "Person",
+      "name": "Anti"
+    },
+    {
+      "@type": "Person",
+      "name": "Runtime Slayers Research"
+    },
+    {
+      "@type": "Person",
+      "name": "Bhavanam Rajendra Reddy"
+    }
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+  "programmingLanguage": "Python",
+  "keywords": [
+    "eeg-spectral-biomarkers-for-ptsd-classification"
+  ]
+}

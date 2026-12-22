@@ -1,0 +1,10 @@
+version = 1
+SPDX-PackageName = "EEG-Spectral-Biomarkers-for-PTSD-Classification"
+SPDX-PackageSupplier = "Runtime-Slayers (https://github.com/Runtime-Slayers/EEG-Spectral-Biomarkers-for-PTSD-Classification)"
+SPDX-PackageDownloadLocation = "https://github.com/Runtime-Slayers/EEG-Spectral-Biomarkers-for-PTSD-Classification"
+
+[[annotations]]
+path = "**"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Boddu Saran / Runtime-Slayers"
+SPDX-License-Identifier = "CC-BY-NC-ND-4.0"
